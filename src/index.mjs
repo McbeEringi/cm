@@ -1,10 +1,10 @@
 import{basicSetup}from'codemirror';
-import{EditorView,keymap,showPanel,highlightWhitespace}from'@codemirror/view';
+import{keymap,showPanel}from'@codemirror/view';
 import{EditorState}from'@codemirror/state';
-import{indentUnit,StreamLanguage}from'@codemirror/language';
+import{indentUnit}from'@codemirror/language';
 import{indentWithTab}from'@codemirror/commands';
-import{openSearchPanel}from'@codemirror/search';
 import{oneDark}from'@codemirror/theme-one-dark';
+
 const
 setup=[
 	basicSetup,
@@ -12,4 +12,9 @@ setup=[
 	keymap.of([indentWithTab]),EditorState.tabSize.of(2),indentUnit.of('\t'),
 	oneDark
 ];
-export{EditorView,keymap,showPanel,setup,openSearchPanel,StreamLanguage};
+export{setup};
+export{EditorView,keymap,showPanel}from'@codemirror/view';
+export{StreamLanguage}from'@codemirror/language';
+export{openSearchPanel,selectNextOccurrence,selectSelectionMatches}from'@codemirror/search';
+export{startCompletion,acceptCompletion}from'@codemirror/autocomplete';
+export{EditorSelection}from'@codemirror/state';
