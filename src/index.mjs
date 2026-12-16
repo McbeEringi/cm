@@ -1,5 +1,5 @@
 import{basicSetup}from'codemirror';
-import{keymap,showPanel}from'@codemirror/view';
+import{keymap,highlightWhitespace}from'@codemirror/view';
 import{EditorState}from'@codemirror/state';
 import{indentUnit}from'@codemirror/language';
 import{indentWithTab}from'@codemirror/commands';
