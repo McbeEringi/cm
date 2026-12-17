@@ -37,7 +37,7 @@ selectVertically=(view,dir)=>((
 toggleSearchPanel=view=>(searchPanelOpen(view.state)?closeSearchPanel:openSearchPanel)(view),
 touchPanel=_=>showPanel.of(v=>({top:true,dom:((x=document.createElement('div'))=>(
 	x.append(...Object.entries({
-		'↓':_=>(selectVertically(v),v.focus()),
+		'🔽':_=>(selectVertically(v),v.focus()),
 		'⏩':_=>(selectNextOccurrence(v),v.focus()),
 		'⏭️':_=>(selectSelectionMatches(v),v.focus()),
 		'🔍':_=>toggleSearchPanel(v),
