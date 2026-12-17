@@ -41,7 +41,7 @@ touchPanel=_=>showPanel.of(v=>({top:true,dom:((x=document.createElement('div'))=
 		'⏭️':_=>(selectSelectionMatches(v),v.focus()),
 		'🔍':_=>toggleSearchPanel(v),
 	}).map(([i,x])=>Object.assign(document.createElement('button'),{
-		textContent:i,onclick:x
+		textContent:i,onclick:x,className:'cm-button'
 	}))),
 	x
 ))()}));
