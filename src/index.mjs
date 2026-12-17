@@ -1,5 +1,5 @@
 import{basicSetup}from'codemirror';
-import{keymap,showPanel,highlightWhitespace}from'@codemirror/view';
+import{EditorView,keymap,showPanel,highlightWhitespace}from'@codemirror/view';
 import{EditorState,EditorSelection,StateEffect,StateField}from'@codemirror/state';
 import{searchPanelOpen,openSearchPanel,closeSearchPanel,selectNextOccurrence,selectSelectionMatches}from'@codemirror/search';
 import{indentUnit}from'@codemirror/language';
@@ -14,6 +14,7 @@ goalColumns=StateField.define({
 }),
 setup=[
 	basicSetup,
+	EditorView.baseTheme({'.cm-button':{touchAction:'manipulation'}}),
 	highlightWhitespace(),
 	goalColumns,
 	keymap.of([indentWithTab]),EditorState.tabSize.of(2),indentUnit.of('\t'),
