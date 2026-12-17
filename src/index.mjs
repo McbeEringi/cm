@@ -52,4 +52,4 @@ export{EditorView,keymap,showPanel}from'@codemirror/view';
 export{StreamLanguage}from'@codemirror/language';
 export{searchPanelOpen,openSearchPanel,closeSearchPanel,selectNextOccurrence,selectSelectionMatches}from'@codemirror/search';
 export{startCompletion,acceptCompletion}from'@codemirror/autocomplete';
-export{EditorState,EditorSelection,StateEffect,StateField}from'@codemirror/state';
+export{EditorState,EditorSelection,StateEffect,StateField,Compartment}from'@codemirror/state';
