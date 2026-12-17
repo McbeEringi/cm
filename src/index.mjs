@@ -14,7 +14,7 @@ goalColumns=StateField.define({
 }),
 setup=[
 	basicSetup,
-	EditorView.baseTheme({'.cm-button':{touchAction:'manipulation'}}),
+	EditorView.baseTheme({'.cm-button':{touchAction:'manipulation'},'@media(pointer:coarse)':{'.cm-button':{minHeight:'6ex'}}}),
 	highlightWhitespace(),
 	goalColumns,
 	keymap.of([indentWithTab]),EditorState.tabSize.of(2),indentUnit.of('\t'),
