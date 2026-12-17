@@ -1,20 +1,54 @@
 import{basicSetup}from'codemirror';
-import{keymap,highlightWhitespace}from'@codemirror/view';
-import{EditorState}from'@codemirror/state';
+import{keymap,showPanel,highlightWhitespace}from'@codemirror/view';
+import{EditorState,EditorSelection,StateEffect,StateField}from'@codemirror/state';
+import{searchPanelOpen,openSearchPanel,closeSearchPanel,selectNextOccurrence,selectSelectionMatches}from'@codemirror/search';
 import{indentUnit}from'@codemirror/language';
 import{indentWithTab}from'@codemirror/commands';
 import{oneDark}from'@codemirror/theme-one-dark';
 
 const
+setGoalColumns=StateEffect.define(),
+goalColumns=StateField.define({
+	create:_=>null,
+	update:(x,tr)=>(tr.effects.find(x=>x.is(setGoalColumns))||{}).value||(tr.selection||tr.docChanged?null:x)
+}),
 setup=[
 	basicSetup,
 	highlightWhitespace(),
+	goalColumns,
 	keymap.of([indentWithTab]),EditorState.tabSize.of(2),indentUnit.of('\t'),
 	oneDark
-];
-export{setup};
+],
+selectVertically=(view,dir)=>((
+	{doc,selection}=view.state,
+	{main}=selection,
+	goal=view.state.field(goalColumns)||{},
+	[a,h]=['anchor','head'].map(x=>view.moveVertically(EditorSelection.cursor(main[x],0,null,goal[x]),!dir)),
+	cursor=EditorSelection.range(a.head,h.head)
+)=>doc.lineAt(main.head).number!=doc.lineAt(cursor.head).number &&
+	view.dispatch({
+		selection:selection.addRange(cursor),
+		effects:setGoalColumns.of({anchor:a.goalColumn,head:h.goalColumn}),
+		scrollIntoView:true,
+		userEvent:'select'
+	})
+)(),
+toggleSearchPanel=view=>(searchPanelOpen(view.state)?closeSearchPanel:openSearchPanel)(view),
+touchPanel=_=>showPanel.of(v=>({top:true,dom:((x=document.createElement('div'))=>(
+	x.append(...Object.entries({
+		'↓':_=>(selectVertically(v),v.focus()),
+		'⏩':_=>(selectNextOccurrence(v),v.focus()),
+		'⏭️':_=>(selectSelectionMatches(v),v.focus()),
+		'🔍':_=>toggleSearchPanel(v),
+	}).map(([i,x])=>Object.assign(document.createElement('button'),{
+		textContent:i,onclick:x
+	}))),
+	x
+))()}));
+
+export{setup,selectVertically,toggleSearchPanel,touchPanel};
 export{EditorView,keymap,showPanel}from'@codemirror/view';
 export{StreamLanguage}from'@codemirror/language';
-export{openSearchPanel,selectNextOccurrence,selectSelectionMatches}from'@codemirror/search';
+export{searchPanelOpen,openSearchPanel,closeSearchPanel,selectNextOccurrence,selectSelectionMatches}from'@codemirror/search';
 export{startCompletion,acceptCompletion}from'@codemirror/autocomplete';
-export{EditorSelection}from'@codemirror/state';
+export{EditorState,EditorSelection,StateEffect,StateField}from'@codemirror/state';

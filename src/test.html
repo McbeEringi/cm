@@ -54,7 +54,7 @@ export default x=>(
 <ul></ul>
 </main>
 <script type="module">
-import{EditorView,setup}from'./index.mjs';
+import{EditorView,setup,touchPanel}from'./index.mjs';
 import{cpp}from'./cpp.mjs';
 import{css}from'./css.mjs';
 import{html}from'./html.mjs';
@@ -64,9 +64,15 @@ import{markdown}from'./markdown.mjs';
 import{xml}from'./xml.mjs';
 import{languages}from'./language-data.mjs';
 
-document.querySelectorAll('pre').forEach(x=>x.replaceWith(new EditorView({
-	doc:x.textContent,
-	extensions:[setup,{cpp,css,html,javascript,json,markdown,xml}[x.dataset.lang]({codeLanguages:languages})]
-}).dom))
+document.querySelectorAll('pre').forEach((x,v)=>(
+	v=new EditorView({
+		doc:x.textContent,
+		extensions:[
+			setup,{cpp,css,html,javascript,json,markdown,xml}[x.dataset.lang]({codeLanguages:languages}),
+			touchPanel()
+		]
+	}),
+	x.replaceWith(v.dom)
+))
 </script>
 
